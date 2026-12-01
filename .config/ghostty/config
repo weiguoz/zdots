@@ -17,7 +17,6 @@ cursor-color = #D20F39
 adjust-cursor-thickness = 1
 
 macos-titlebar-style = tabs
-macos-window-buttons = hidden
 window-height = 45
 window-width = 135
 window-padding-x = 0
