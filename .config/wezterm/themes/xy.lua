@@ -30,9 +30,8 @@ cfg.line_height = 1.08
 cfg.harfbuzz_features = { "calt=1", "clig=1", "liga=1", }
 
 
--- cfg.enable_tab_bar = false
 cfg.hide_tab_bar_if_only_one_tab = true
-cfg.window_decorations = "RESIZE"
+cfg.window_decorations = "RESIZE" -- command + mouse click to move window
 cfg.initial_rows = 45
 cfg.initial_cols = 135
 

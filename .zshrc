@@ -3,22 +3,34 @@
 [[ -o interactive ]] || return
 source "$DOTS/sh/_.sh"
 
-ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit"
+export ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit"
 skip_global_compinit="1"
 source "${ZINIT_HOME}/zinit.git/zinit.zsh"
 
-# 必须同步加载
-zinit light-mode for \
-    zsh-users/zsh-autosuggestions
+# 补全路径必须在 compinit 之前加入
+fpath=(
+  $HOMEBREW_PREFIX/share/zsh/site-functions
+  $fpath
+)
 
+# zsh-completions 同步加载；由 zicompinit 执行唯一一次 compinit
+zinit ice atinit"zicompinit; zicdreplay" atpull'zinit creinstall -q .'
+zinit light zsh-users/zsh-completions
+
+# fzf-tab 必须在 compinit 之后、zsh-autosuggestions 之前同步加载
+if (( $+commands[fzf] )); then
+  zinit light Aloxaf/fzf-tab
+fi
+
+# zsh-autosuggestions 放在 fzf-tab 之后
+zinit light zsh-users/zsh-autosuggestions
+
+# 其余插件可延迟加载
 zinit wait lucid for \
-    Aloxaf/fzf-tab \
     b4b4r07/enhancd \
     zdharma-continuum/zinit-annex-patch-dl \
     zdharma-continuum/zinit-annex-rust \
-    zdharma-continuum/fast-syntax-highlighting \
-    atinit"zicompinit; zicdreplay" \
-    atpull'zinit creinstall -q .' zsh-users/zsh-completions
+    zdharma-continuum/fast-syntax-highlighting
 
 # 补全脚本，否则 bat 等的 tab 不 work
 # The following lines have been added by Docker Desktop to enable Docker CLI completions.
@@ -28,13 +40,6 @@ zinit wait lucid for \
 #   - 然而有些需手动执行，把补全脚本放在 site-functions。如:
 #      - hermes docker opencode gitee， 执行：`x=hermes && ${x} completion zsh > $HOMEBREW_PREFIX/share/zsh/site-functions/_${x}`
 #      - opencode2: opencode --completions zsh > $HOMEBREW_PREFIX/share/zsh/site-functions/_opencode`
-fpath=(
-  $HOMEBREW_PREFIX/share/zsh/site-functions
-  $fpath
-)
-
-autoload -Uz compinit
-compinit -C
 # End of Docker CLI completions
 
 # disable sort when completing `git checkout`
@@ -52,8 +57,11 @@ zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always $realpath'
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
 
 # 限定 ssh 主机补全
-zstyle ':completion:*:ssh:*' hosts $(awk '/^Host / {print $2}' ~/.ssh/config)
-zstyle ':completion:*:*:ssh:*' tag-order 'hosts'
+if [[ -r ~/.ssh/config ]]; then
+  zstyle ':completion:*:*:(ssh|scp):*' hosts $(awk '/^Host / {print $2}' ~/.ssh/config)
+  zstyle ':completion:*:*:(ssh|scp):*' tag-order 'hosts'
+fi
+
 # switch group using `<` and `>`
 zstyle ':fzf-tab:*' switch-group '<' '>'
 zstyle ':fzf-tab:*' fzf-bindings 'ctrl-f:page-down' 'ctrl-b:page-up' 'ctrl-j:ignore' 'ctrl-k:ignore' # FZF_DEFAULT_OPTS not works for fzf-tab
@@ -97,9 +105,6 @@ case $THEME in
         ;;
 esac
 # }}}
-
-# automatic added by vim plugin fzf
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
 if command -v zoxide >/dev/null 2>&1; then
   eval "$(zoxide init zsh)"
