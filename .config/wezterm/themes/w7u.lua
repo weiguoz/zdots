@@ -21,8 +21,6 @@ local config = {
         },
     },
 
-    initial_rows = 45,
-    initial_cols = 135,
     window_decorations = "RESIZE", -- command + mouse click to move window
     use_fancy_tab_bar = true,
     macos_window_background_blur = 10,

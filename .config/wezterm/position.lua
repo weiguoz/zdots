@@ -1,14 +1,18 @@
-local wezterm = require 'wezterm'
+local term = require 'wezterm'
 
-wezterm.on('gui-startup', function(cmd)
-    local _, _, window = wezterm.mux.spawn_window(cmd or {}) -- tab pane window
+term.on('gui-startup', function(_)
+    local preset_cols = 135
+    local preset_rows = 45
+    local pixel_width = preset_cols * 9   -- 期望像素宽度
+    local pixel_height = preset_rows * 18   -- 期望像素高度
 
-    local gui_window = window:gui_window()
-    local screen = wezterm.gui.screens().main
-    local dims = gui_window:get_dimensions()
+    local screen = term.gui.screens().main
+    local x = screen.x + (screen.width - pixel_width) * 15 / 21
+    local y = screen.y + (screen.height - pixel_height) * 15 / 21
 
-    local x = screen.x + (screen.width - dims.pixel_width)*15/21
-    local y = screen.y + (screen.height - dims.pixel_height)*15/21
-
-    gui_window:set_position(x, y)
+    term.mux.spawn_window({
+        position = { x = x, y = y },
+        width    = preset_cols,
+        height   = preset_rows,
+    })
 end)

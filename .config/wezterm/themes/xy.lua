@@ -32,8 +32,6 @@ cfg.harfbuzz_features = { "calt=1", "clig=1", "liga=1", }
 
 cfg.hide_tab_bar_if_only_one_tab = true
 cfg.window_decorations = "RESIZE" -- command + mouse click to move window
-cfg.initial_rows = 45
-cfg.initial_cols = 135
 
 -- NOTE: Enabling background opacity and macOS blur effects can cause color distortion.
 -- This is due to system-level compositing blending the terminal background with desktop elements,
