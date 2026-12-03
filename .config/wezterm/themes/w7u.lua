@@ -1,9 +1,9 @@
-local wezterm = require 'wezterm'
+local term = require 'wezterm'
 
 local config = {
     color_scheme = "arcoiris",
 
-    font = wezterm.font("Maple Mono NF CN"),
+    font = term.font("Maple Mono NF CN"),
     font_size = 16,
 
     colors = { cursor_fg = "#011423", cursor_bg = "#47FF9C" },
@@ -12,7 +12,7 @@ local config = {
 
     background = {
         {
-            source = { File = wezterm.home_dir .. "/Pictures/terminal_bg/1.png" },
+            source = { File = term.home_dir .. "/Pictures/terminal_bg/1.png" },
             opacity = 0.9,
             hsb = { brightness = 0.03, hue = 1.0, saturation = 1.0 },
             attachment = "Fixed",
@@ -21,10 +21,10 @@ local config = {
         },
     },
 
-    window_decorations = "RESIZE", -- command + mouse click to move window
-    use_fancy_tab_bar = true,
+    window_decorations = "RESIZE | MACOS_FORCE_SQUARE_CORNERS",
     macos_window_background_blur = 10,
     -- hide_tab_bar_if_only_one_tab = true,
+    window_padding = { left = 0, right = 0, top = 0, bottom = 0 },
 }
 
 return config

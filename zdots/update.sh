@@ -6,8 +6,8 @@ cd "$(brew --repo)" || return
 export HOMEBREW_BOTTLE_DOMAIN="https://mirrors.tuna.tsinghua.edu.cn/homebrew-bottles"
 export HOMEBREW_API_DOMAIN="${HOMEBREW_BOTTLE_DOMAIN}/api"
 
-printf "[1] brew update(mirror) && HOMEBREW_NO_ASK=1 brew upgrade && brew cleanup\n"
-brew update && HOMEBREW_NO_ASK=1 brew upgrade && brew cleanup
+printf "[1] HOMEBREW_NO_ASK=1 brew upgrade --greedy && brew cleanup\n"
+HOMEBREW_NO_ASK=1 brew upgrade --greedy && HOMEBREW_NO_AUTOREMOVE=1 brew cleanup
 ret=$?
 if [ ${ret} -ne 0 ]; then
     exit ${ret}

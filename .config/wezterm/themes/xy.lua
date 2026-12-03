@@ -29,9 +29,7 @@ cfg.font_size = 16
 cfg.line_height = 1.08
 cfg.harfbuzz_features = { "calt=1", "clig=1", "liga=1", }
 
-
-cfg.hide_tab_bar_if_only_one_tab = true
-cfg.window_decorations = "RESIZE" -- command + mouse click to move window
+cfg.window_decorations = "RESIZE | MACOS_FORCE_SQUARE_CORNERS"
 
 -- NOTE: Enabling background opacity and macOS blur effects can cause color distortion.
 -- This is due to system-level compositing blending the terminal background with desktop elements,
