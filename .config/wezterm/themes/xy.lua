@@ -1,9 +1,6 @@
--- Pull in the wezterm API
-local wezterm = require("wezterm")
+local cfg = require("wezterm").config_builder()
 
-local cfg = wezterm.config_builder()
-
--- my coolnight colorscheme
+-- coolnight colorscheme
 cfg.colors = {
     foreground = "#CBE0F0",
     background = "#010423",
@@ -18,14 +15,7 @@ cfg.colors = {
 
 -- cursor
 cfg.default_cursor_style = "BlinkingUnderline" -- [Steady, Blinking]*[Block, Underline, Bar]
-cfg.cursor_blink_rate = 1000
 
--- font
-cfg.font = wezterm.font_with_fallback({
-    "Maple Mono NF CN",
-    "JetBrains Mono",
-})
-cfg.font_size = 16
 cfg.line_height = 1.08
 cfg.harfbuzz_features = { "calt=1", "clig=1", "liga=1", }
 
