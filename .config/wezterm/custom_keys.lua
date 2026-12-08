@@ -11,8 +11,8 @@ return function(config)
             local pattern = has_uppercase
             and { CaseSensitiveString = selection }
             or { CaseInSensitiveString = selection }
-            term.log_info("selection: " .. selection)
-            term.log_info("has_uppercase: " .. tostring(has_uppercase))
+            -- term.log_info("selection: " .. selection)
+            -- term.log_info("has_uppercase: " .. tostring(has_uppercase))
 
             window:perform_action(term.action.Search(pattern), pane)
         end),

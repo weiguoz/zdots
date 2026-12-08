@@ -1,10 +1,11 @@
-local term = require("wezterm")
-dofile(term.config_dir .. "/" .. "./position.lua")
+local confd = require("wezterm").config_dir .. "/"
+local utils = dofile(confd .. "./lib/utils.lua")
 
-local day = tonumber(os.date("%d"))
-local themes = { "./themes/henry.lua", "./themes/anwu.lua", "./themes/w7u.lua", "./themes/xy.lua" }
-local selected_theme = themes[(day % #themes) + 1]
-local cfg = dofile(term.config_dir .. "/" .. selected_theme)
+local theme_names = { "anwu", "xy", "henry", "w7u" }
+local selected_theme_name = theme_names[(tonumber(os.date("%d")) % #theme_names) + 1]
+local selected_theme = dofile(confd .. "themes/" .. selected_theme_name .. ".lua")
+local common_theme = dofile(confd .. "./themes/common.lua")
 
-local apply_custom_keys = dofile(term.config_dir .. "/" .. "./custom_keys.lua")
-return apply_custom_keys(cfg)
+local apply_custom_keys = dofile(confd .. "./custom_keys.lua")
+
+return apply_custom_keys(utils.merge(common_theme, selected_theme))
