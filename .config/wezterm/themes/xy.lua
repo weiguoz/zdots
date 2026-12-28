@@ -19,8 +19,6 @@ cfg.default_cursor_style = "BlinkingUnderline" -- [Steady, Blinking]*[Block, Und
 cfg.line_height = 1.08
 cfg.harfbuzz_features = { "calt=1", "clig=1", "liga=1", }
 
-cfg.window_decorations = "RESIZE | MACOS_FORCE_SQUARE_CORNERS"
-
 -- NOTE: Enabling background opacity and macOS blur effects can cause color distortion.
 -- This is due to system-level compositing blending the terminal background with desktop elements,
 -- which affects the accuracy of truecolor gradients and smooth color rendering.

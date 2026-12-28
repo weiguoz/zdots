@@ -36,4 +36,7 @@ _import "$DOTS/sh/proxy.sh"
 _import "$HOME/Documents/secrets/sh/_.sh"
 _import "$HOME/.local/bin/env"
 
+# 6. tools
+_import "$HOMEBREW_PREFIX/etc/profile.d/wezterm.sh"
+
 unset -f _import

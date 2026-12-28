@@ -11,4 +11,7 @@ return {
     font_size = 16,
 
     cursor_blink_rate = 1500,
+
+    window_decorations = "RESIZE | MACOS_FORCE_SQUARE_CORNERS",
+    hide_tab_bar_if_only_one_tab = true,
 }
